@@ -1,0 +1,72 @@
+<div class="container">
+    <h1>WELCOME TO PRODUCT INFORMATION</h1>
+
+    <div class="filter-box">
+        <input type="text" name="search"[(ngModel)]="searchText"
+        placeholder="Search product by ID & Name...">
+        <select name="category"[(ngModel)]= "selectedCategory">
+            <option value="">All Product</option>
+            <option value="Soft Drink">Soft Drink</option>
+            <option value="Water">Water</option>
+            <option value="Beer">Beer</option>
+        </select>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>ProductID</th>
+                <th>ProductName</th>
+                <th>Quantity</th>
+                <th>Price($)</th>
+                <th>Amount</th>
+                <th>Description</th>
+                <th>Created Date</th>
+                <th>CategoryName</th>
+                <!-- <th>CustomerName</th> -->
+                <th>Images</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for(p of filterProduct; track p.productid){
+            <tr>
+                <td>{{p.productid}}</td>
+                <td>{{p.productname}}</td>
+                <td>{{p.quantity}} Units</td>
+                <td>{{p.price}} $</td>
+                <td>{{p.quantity * p.price | currency:'USD'}} </td>
+                <td>{{p.description}}</td>
+                <td>{{p.created_date | date:'dd-MM-yyyy'}}</td>
+                <td>{{p.Categoryname}}</td>
+                <!-- <td>{{customername}}</td> -->
+                 <td>
+                    <img [src]="p.image" alt="no images" width="70" height="70">
+                 </td>
+                 <td>
+                    <button class="edit-btn" (click)="editProduct(p)" >Edit</button>
+                    <button class="delete-btn" (click)="deleteProduct(p.productid)">Delete</button>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    @if(showDeleteModal){
+        <div class="modal">
+            <div class="modal-content">
+                <h1>
+                    Delete product Information
+                </h1>
+                <p>
+                    Are you sure want to delete productid : {{selectedId}} ?
+                </p>
+                <button class="delete-btn" (click)="confirmDelete()">
+                     Yes Delete
+                </button>
+                <button class="cancel-btn" (click)="cancelDelete()">
+                    Cancel
+                </button>
+
+            </div>
+        </div>
+    }
+</div>
